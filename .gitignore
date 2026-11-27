@@ -1,0 +1,15 @@
+# Private data: friends' photos, names and predictions
+Data/
+monitoring/
+artifacts/
+models/
+
+# Experiment files and app files
+mlruns/
+mlflow.db
+.gradio/
+
+# Editor and Python files
+.idea/
+__pycache__/
+.ipynb_checkpoints/
