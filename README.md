@@ -72,10 +72,10 @@ Faces smaller than 60 px are reported as "Face too small".
 
 Two approaches were compared with 5-fold cross-validation.
 
-| Approach | Out-of-fold accuracy | Worst fold |
-|---|---|---|
-| ResNet18 (ImageNet), fine-tuned with PyTorch Lightning (Colab GPU) | 0.92 to 0.93 | 0.74 to 0.76 |
-| **FaceNet (VGGFace2) embeddings + Logistic Regression (CPU)** | **1.000** | 1.000 |
+| Approach                                                        | Out-of-fold accuracy | Worst fold |
+|-----------------------------------------------------------------|---|---|
+| ResNet18 (ImageNet), fine-tuned with PyTorch Lightning (Kaggle) | 0.92 to 0.93 | 0.74 to 0.76 |
+| **FaceNet (VGGFace2) embeddings + Logistic Regression (CPU)**   | **1.000** | 1.000 |
 
 The fine-tuned ResNet18 failed mostly on photos from a session it had not seen, which is consistent with it using background and clothing instead of the face. FaceNet was trained for identity, handles these photos correctly, and trains in seconds on a CPU. It became the final model. The ResNet18 experiment was run in Colab and is not part of the local pipeline.
 
@@ -226,3 +226,15 @@ The first run downloads the FaceNet weights (about 107 MB) and the ResNet18 weig
 ## Tech Stack
 
 Python, PyTorch, facenet-pytorch (MTCNN and FaceNet), scikit-learn, PyTorch Lightning (ResNet18 baseline, Colab), MLflow, Gradio, pandas, Pillow, Jupyter.
+
+## Authors
+
+Built by a team of five for **CSE 478: Neural Network and Fuzzy Systems Lab** (Fall 2026), Dept. of CSE, Bangladesh University of Business and Technology (BUBT), Dhaka.
+
+| Member | Work |
+|---|---|
+| Tachikul Islam | FaceNet and logistic regression model, monitoring, MLflow |
+| Tousif Tamim | ResNet18 baseline, evaluation, Gradio app and deployment |
+| Md Fahim Rahman Sefa | Photo collection and consent |
+| Ammar Bin Qasem | Data cleaning and face cropping |
+| Ullash Ahmed | Duplicate grouping, data split, report writing |
